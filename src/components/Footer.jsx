@@ -1,18 +1,25 @@
 import { Link } from 'react-router-dom';
-import { Leaf, Mail, Phone, MapPin } from 'lucide-react';
+import { Mail, Phone, MapPin } from 'lucide-react';
+import { useTheme } from '../context/ThemeContext';
+import logoLight from '../assets/logos/logo_1.jpg';
+import logoDark from '../assets/logos/logo_2.png';
 import './Footer.css';
 
 export default function Footer() {
+    const { isDarkMode } = useTheme();
     return (
         <footer className="footer glass">
             <div className="container footer-container">
                 <div className="footer-section about">
                     <Link to="/" className="footer-logo">
-                        <Leaf size={24} />
-                        <span>EventHub</span>
+                        <img
+                            src={isDarkMode ? logoDark : logoLight}
+                            alt="Estah The Counsel Logo"
+                            style={{ height: '50px', objectFit: 'contain' }}
+                        />
                     </Link>
                     <p className="about-text">
-                        <strong>About Us:</strong> EventHub is your premier platform to discover top-notch events globally.
+                        <strong>About Us:</strong> Estah The Counsel is your premier platform to discover top-notch events globally.
                         Experience the vibrant world of events curated exclusively to spark your passion and foster connections.
                     </p>
                 </div>

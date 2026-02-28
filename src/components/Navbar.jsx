@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { NavLink } from 'react-router-dom';
-import { Menu, X, Leaf, Sun, Moon } from 'lucide-react';
+import { Menu, X, Sun, Moon } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
+import logoLight from '../assets/logos/logo_1.jpg';
+import logoDark from '../assets/logos/logo_2.png';
 import './Navbar.css';
 
 export default function Navbar() {
@@ -22,8 +24,13 @@ export default function Navbar() {
         <header className="navbar glass">
             <div className="container nav-container">
                 <NavLink to="/" className="logo">
-                    <Leaf size={28} className="logo-icon" />
-                    <span>EventHub</span>
+                    <img
+                        src={isDarkMode ? logoDark : logoLight}
+                        alt="Estah The Counsel Logo"
+                        className="logo-icon-img"
+                        style={{ height: '40px', objectFit: 'contain' }}
+                    />
+                    <h3>Estah Society</h3>
                 </NavLink>
 
                 <nav className={`nav-links ${isOpen ? 'open' : ''}`}>
